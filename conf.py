@@ -30,3 +30,16 @@ html_static_path = ["_static"]
 
 # -- Options for todo --------------------------------------------------------
 todo_include_todos = True
+
+# -- MathJax 本地资源 --------------------------------------------------------
+# 本地阅读时字体由 web/serve.py 从 /web/assets/mathjax/ 提供，避免访问 CDN；
+# GitHub Actions 构建（GITHUB_ACTIONS 由 Actions 自动设置）下该路径不存在，回退到 CDN。
+import os
+
+if not os.environ.get("GITHUB_ACTIONS"):
+    mathjax4_config = {
+        "chtml": {
+            "fontURL": "/web/assets/mathjax/font/chtml/woff2",
+            "dynamicPrefix": "/web/assets/mathjax/font/chtml/dynamic",
+        },
+    }
